@@ -1,0 +1,48 @@
+.container{
+    height: 100px;
+    border-radius: 7px;
+    border: black 1px solid;
+    width: 600px;
+    margin-left: 180px;
+}
+h3{
+    display: flex;
+    justify-content: center;
+    background-color: #a7d6a7;
+    color: #1b6a1b;
+}
+
+.input{
+    display: flex;
+    
+    justify-content: center;
+    height: 40px;
+    margin-top: 10px;
+}
+input{
+    width: 340px;
+    
+    text-align: center;
+}
+button{
+    width: 75px;
+    background-color: #a7d6a7;
+}
+
+.card{
+    height: 290px;
+    border: black 1px solid;
+    width: 600px;
+    margin-left: 180px;
+    margin-top: 16px;
+    border-radius: 7px;
+}
+
+ul{
+    padding: 22px;
+    list-style: none;
+    position: relative;
+}
+li{
+    height: 50px;
+}

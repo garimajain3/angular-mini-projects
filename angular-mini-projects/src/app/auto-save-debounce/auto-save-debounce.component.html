@@ -1,0 +1,385 @@
+<div class="save-auto">
+    <h1>Auto Save Notes</h1>
+<div class="conatiner">
+    <textarea [formControl]="noteControl" placeholder="start typing" ></textarea>
+</div>
+<div class="save"> 
+    <span *ngIf="status==='typing'">typing...</span>
+    <span *ngIf="status==='saving'">Saving</span>
+    <span *ngIf="status==='saved'">Saved ✔</span>
+</div>
+</div>
+
+<p><strong>RXJS QUICK NOTES (Auto-Save / Search)</strong></p>
+
+<p><strong>Flow:</strong></p>
+<p>User types → valueChanges → tap → debounceTime → switchMap / mergeMap → subscribe</p>
+
+<p>valueChanges emits a new value every time user types.</p>
+
+<hr />
+
+<p><strong>tap()</strong></p>
+<p>Used only for side effects.</p>
+<p>Does NOT change data.</p>
+<p>Used for logging, status updates, loaders.</p>
+<p>Example: set status = typing or saving.</p>
+
+<hr />
+
+<p><strong>debounceTime(800)</strong></p>
+<p>Waits for user to stop typing for 800ms.</p>
+<p>Emits only the latest value.</p>
+<p>Prevents multiple API calls.</p>
+<p>Used in search box, auto-save, typeahead.</p>
+
+<hr />
+
+<p><strong>switchMap()</strong></p>
+<p>Cancels the previous API call.</p>
+<p>Only the latest API call matters.</p>
+<p>Old request is discarded automatically.</p>
+<p>Best for search, auto-save, live filters.</p>
+<p>Mental rule: Old call ❌ → New call ✅</p>
+
+<hr />
+
+<p><strong>mergeMap()</strong></p>
+<p>Does NOT cancel previous API calls.</p>
+<p>All API calls run in parallel.</p>
+<p>Order of response is not guaranteed.</p>
+<p>Best for file uploads, background tasks, logging.</p>
+<p>Mental rule: Let everything run 🏃‍♂️🏃‍♂️</p>
+
+<hr />
+
+<p><strong>switchMap vs mergeMap</strong></p>
+<p>switchMap → latest value only</p>
+<p>mergeMap → all values</p>
+
+<hr />
+
+<p><strong>subscribe()</strong></p>
+<p>Executes the observable.</p>
+<p>Without subscribe nothing happens.</p>
+<p>Used to handle success, error, and final UI update.</p>
+
+<hr />
+
+<p><strong>Important Rules</strong></p>
+<p>tap is optional (only for UI / logs).</p>
+<p>debounceTime controls WHEN emission happens.</p>
+<p>switchMap / mergeMap controls HOW API behaves.</p>
+<p>subscribe is mandatory.</p>
+
+<h2>RxJS Mapping Operators – When to Use What</h2>
+
+<table border="1" cellpadding="10" cellspacing="0" width="100%">
+  <thead>
+    <tr>
+      <th>Operator</th>
+      <th>What it does</th>
+      <th>API Behavior</th>
+      <th>When to use (Real Case)</th>
+      <th>Example Scenario</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td><b>map</b></td>
+      <td>Transforms value</td>
+      <td>❌ No API</td>
+      <td>Change data format</td>
+      <td>Uppercase text, calculate values</td>
+    </tr>
+
+    <tr>
+      <td><b>switchMap</b></td>
+      <td>Cancels previous request, keeps latest</td>
+      <td>✅ Yes</td>
+      <td>Latest input matters</td>
+      <td>Search box, Auto-save, Typeahead</td>
+    </tr>
+
+    <tr>
+      <td><b>mergeMap</b></td>
+      <td>Runs all requests together</td>
+      <td>✅ Yes</td>
+      <td>Parallel API calls</td>
+      <td>Upload multiple files</td>
+    </tr>
+
+    <tr>
+      <td><b>concatMap</b></td>
+      <td>Queues requests one by one</td>
+      <td>✅ Yes</td>
+      <td>Order is important</td>
+      <td>Save steps, sequential form submit</td>
+    </tr>
+
+    <tr>
+      <td><b>exhaustMap</b></td>
+      <td>Ignores new calls until current completes</td>
+      <td>✅ Yes</td>
+      <td>Prevent double click</td>
+      <td>Login, Payment button</td>
+    </tr>
+  </tbody>
+</table>
+<p><b>map</b> → change data only</p>
+<p><b>switchMap</b> → cancel old, keep latest</p>
+<p><b>mergeMap</b> → all at same time</p>
+<p><b>concatMap</b> → one after another</p>
+<p><b>exhaustMap</b> → ignore until done</p>
+
+<h3>Which RxJS should I use?</h3>
+
+<p>Typing / Auto-save / Search → <b>switchMap</b></p>
+<p>Multiple uploads → <b>mergeMap</b></p>
+<p>Steps / Order matters → <b>concatMap</b></p>
+<p>Login / Submit button → <b>exhaustMap</b></p>
+<p>Formatting data → <b>map</b></p>
+
+<h2>RxJS Control & Timing Operators</h2>
+
+<table border="1" cellpadding="10" cellspacing="0" width="100%">
+  <thead>
+    <tr>
+      <th>Operator</th>
+      <th>What it does</th>
+      <th>Problem it solves</th>
+      <th>When to use</th>
+      <th>Real Example</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td><b>debounceTime</b></td>
+      <td>Waits before emitting</td>
+      <td>Too many fast events</td>
+      <td>Wait until user stops typing</td>
+      <td>Search box, Auto-save</td>
+    </tr>
+
+    <tr>
+      <td><b>throttleTime</b></td>
+      <td>Emits once per time window</td>
+      <td>Event spam</td>
+      <td>Limit frequency</td>
+      <td>Scroll, button clicks</td>
+    </tr>
+
+    <tr>
+      <td><b>distinctUntilChanged</b></td>
+      <td>Ignore same values</td>
+      <td>Duplicate API calls</td>
+      <td>Value didn’t change</td>
+      <td>Same search text typed again</td>
+    </tr>
+
+    <tr>
+      <td><b>take</b></td>
+      <td>Take first N values</td>
+      <td>Unwanted continuous stream</td>
+      <td>Only need few emissions</td>
+      <td>First 1 API response</td>
+    </tr>
+
+    <tr>
+      <td><b>takeUntil</b></td>
+      <td>Auto-unsubscribe</td>
+      <td>Memory leak</td>
+      <td>Component destroy</td>
+      <td>ngOnDestroy cleanup</td>
+    </tr>
+  </tbody>
+</table>
+<h3>Easy Memory Lines</h3>
+
+<p><b>debounceTime</b> → wait for silence</p>
+<p><b>throttleTime</b> → limit rate</p>
+<p><b>distinctUntilChanged</b> → skip same value</p>
+<p><b>take</b> → take N then stop</p>
+<p><b>takeUntil</b> → stop when signal comes</p>
+
+<h2>RxJS Subject – Complete Notes</h2>
+
+<p>
+<b>Subject</b> is a special RxJS type that acts as:
+</p>
+
+<p><b>Observable + Observer</b></p>
+
+<p>
+Meaning:
+<br>• You can <b>subscribe</b> to it (like Observable)
+<br>• You can <b>emit values manually</b> using <code>next()</code>
+</p>
+
+<hr>
+
+<h3>Why do we need Subject?</h3>
+
+<p>
+Normal <b>Observable</b>:
+<br>• Emits values automatically
+<br>• You cannot manually push values
+</p>
+
+<p>
+<b>Subject</b>:
+<br>• You can control WHEN something emits
+<br>• Perfect for events, signals, cleanup
+</p>
+
+<p><b>Example problem:</b></p>
+<p>
+"Component destroyed — stop all API calls"
+</p>
+
+<p>
+👉 Only <b>Subject</b> can emit a manual STOP signal
+</p>
+
+<h3>Observable vs Subject</h3>
+
+<table border="1" cellpadding="10" width="100%">
+  <tr>
+    <th>Feature</th>
+    <th>Observable</th>
+    <th>Subject</th>
+  </tr>
+
+  <tr>
+    <td>Can subscribe</td>
+    <td>Yes</td>
+    <td>Yes</td>
+  </tr>
+
+  <tr>
+    <td>Can emit manually</td>
+    <td>No</td>
+    <td>Yes (next)</td>
+  </tr>
+
+  <tr>
+    <td>Used for events</td>
+    <td>No</td>
+    <td>Yes</td>
+  </tr>
+
+  <tr>
+    <td>Best for cleanup</td>
+    <td>No</td>
+    <td>Yes</td>
+  </tr>
+</table>
+
+
+<h3>Subject in Auto-Save Example</h3>
+
+<p>
+We create a Subject called <code>destroy$</code>
+</p>
+
+<p>
+Its job:
+<br>• Send a STOP signal
+<br>• Auto-unsubscribe observables
+</p>
+
+<p>
+Code meaning:
+</p>
+
+<pre>
+destroy$ emits → takeUntil catches → subscription stops
+</pre>
+
+
+<h2>Types of Subjects</h2>
+
+<table border="1" cellpadding="10" width="100%">
+  <tr>
+    <th>Type</th>
+    <th>What it does</th>
+    <th>When to use</th>
+    <th>Example</th>
+  </tr>
+
+  <tr>
+    <td><b>Subject</b></td>
+    <td>Simple event signal</td>
+    <td>Cleanup, events</td>
+    <td>destroy$</td>
+  </tr>
+
+  <tr>
+    <td><b>BehaviorSubject</b></td>
+    <td>Stores latest value</td>
+    <td>Shared state</td>
+    <td>User login state</td>
+  </tr>
+
+  <tr>
+    <td><b>ReplaySubject</b></td>
+    <td>Replays old values</td>
+    <td>History required</td>
+    <td>Chat messages</td>
+  </tr>
+
+  <tr>
+    <td><b>AsyncSubject</b></td>
+    <td>Emits last value on complete</td>
+    <td>Final result only</td>
+    <td>Final API response</td>
+  </tr>
+</table>
+
+
+<h3>BehaviorSubject Explained</h3>
+
+<p>
+<b>BehaviorSubject</b>:
+<br>• Always has an initial value
+<br>• Emits last value to new subscribers
+</p>
+
+<p><b>Example:</b></p>
+
+<pre>
+loginStatus$ = new BehaviorSubject(false);
+</pre>
+
+<p>
+New component subscribes → immediately gets <b>false</b>
+</p>
+
+<h3>Interview Answers</h3>
+
+<p>
+<b>Q: What is Subject?</b><br>
+A: Subject is both an Observable and an Observer. It allows manual emission of values.
+</p>
+
+<p>
+<b>Q: Why use Subject with takeUntil?</b><br>
+A: To emit a destroy signal and auto-unsubscribe observables, preventing memory leaks.
+</p>
+
+<p>
+<b>Q: Difference between Subject and BehaviorSubject?</b><br>
+A: BehaviorSubject stores and emits the latest value immediately to new subscribers.
+</p>
+
+<p>distinctUntilChanged() only prevents emissions when the current value is strictly equal to the previously emitted value.
+It does not prevent logically similar or repeated user actions occurring at different times.
+
+🔥 This sentence alone can clear interviews.
+</p>
+
+<p><b>Observable → listen</b></p>
+<p><b>Subject → speak + listen</b></p>
+<p><b>BehaviorSubject → remember last value</b></p>

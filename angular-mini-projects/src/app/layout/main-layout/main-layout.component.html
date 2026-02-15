@@ -1,0 +1,93 @@
+<div class="layout-container">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <h1>My App</h1>
+      <div class="header-actions">
+        <span>Welcome!</span>
+        <button class="logout-btn" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <a
+              routerLink="/dashboard"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }"
+            >
+              <i class="icon">🏠</i> Home
+            </a>
+          </li>
+          <li>
+            <a routerLink="/dashboard/calculator" routerLinkActive="active">
+              <i class="icon">📠</i> Calculator
+            </a>
+          </li>
+          <li>
+            <a routerLink="/dashboard/todo-list" routerLinkActive="active">
+              <i class="icon">📝</i> Todo List
+            </a>
+          </li>
+          <li>
+            <a routerLink="/dashboard/counter" routerLinkActive="active">
+              <i class="icon">🔢</i> Counter
+            </a>
+          </li>
+          <li>
+            <a routerLink="/dashboard/expense-tracker" routerLinkActive="active">
+              <i class="icon">🛒</i> expense-tracker
+            </a>
+          </li>
+          <li>
+            <a routerLink="/dashboard/notes-app" routerLinkActive="active">
+              <i class="icon">📋</i> Notes-app
+            </a>
+          </li>
+          <li>
+            <a routerLink="/dashboard/wheather-app" routerLinkActive="active">
+              <i class="icon">🌦️</i> wheather-app
+            </a>
+          </li>
+          <li>
+            <a routerLink="/dashboard/shopping-cart" routerLinkActive="active">
+              <i class="icon">🛍️🏷️</i> Shopping cart
+            </a>
+          </li>
+
+          <li>
+            <a routerLink="/dashboard/auto-save" routerLinkActive="active">
+              <i class="icon">📩</i> Auto-Save
+            </a>
+          </li>
+          <li>
+            <a routerLink="/dashboard/forms" routerLinkActive="active">
+              <i class="icon">🗐</i> Forms
+            </a>
+          </li>
+          <li>
+            <a routerLink="/dashboard/color" routerLinkActive="active">
+              <i class="icon">🎨</i> Color-Picker
+            </a>
+          </li>
+
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 My App. All rights reserved.</p>
+  </footer>
+</div>

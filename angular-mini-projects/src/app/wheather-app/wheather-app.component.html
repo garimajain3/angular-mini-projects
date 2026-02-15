@@ -1,0 +1,33 @@
+<div class="container">
+        <h3>
+        Wheather App
+    </h3>
+    <hr>
+    <div class="input">
+    <input type="text" [(ngModel)]="cityName" placeholder="Enter  city name">
+    <button (click)="getWheather()">Search 🔎</button>
+    <p *ngIf="isLoading">Loading weather...</p>
+    <p *ngIf="errorMessage" style="color:red">
+  {{ errorMessage }}
+</p>
+
+    </div>
+    
+</div>
+
+<div class="card" *ngIf="wheatherData">
+    <ul >
+            <li><span> 📍 City: {{wheatherData.city}}</span></li>
+<hr>
+            <li><span> 🌡️ Temperature {{wheatherData.temperature}}</span></li>
+            <hr>
+            <li><span> ☁️ Condition {{wheatherData.condition}}</span></li>
+            <hr>
+            <li><span> 💧 Humidity {{wheatherData.humidity}}</span></li>
+            <hr>
+
+
+            <li><span> 🍃 Wind Speed {{wheatherData.windSpeed}}</span></li>
+        </ul>
+
+</div>

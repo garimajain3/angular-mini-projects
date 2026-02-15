@@ -1,0 +1,16 @@
+<div class="container">
+    <h1>Color Picker App</h1>
+
+    <input type="color" [value]="selectedColor()" (input)="onColorChange($any($event.target).value)">
+
+    <div class="preview" [style.backgroundColor]="selectedColor()">
+Preview
+    </div>
+
+    <p>
+
+        HEX CODE: {{selectedColor()}}
+    </p>
+
+    <button (click)="copyColor()">Copy Color</button>
+</div>

@@ -1,0 +1,37 @@
+h1{
+    text-align: center
+}
+.preview{
+    background-color: rgb(52, 152, 219);
+    height: 205px;
+    width: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px;
+    margin: 16px auto;
+}
+
+p{
+        text-align: center;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: bold;
+}
+
+button{
+        height: 40px;
+    width: 93px;
+    left: 400px;
+    position: relative;
+    margin: 11px;
+}
+
+input{
+        width: 150px;
+    height: 44px;
+    left: 360px;
+    position: relative;
+    margin: 7px;
+    padding: 3px;
+}

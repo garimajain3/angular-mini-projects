@@ -1,0 +1,21 @@
+<div class="container">
+    <form (ngSubmit)="onLogin()">
+
+  <div >
+    <label><b>Email</b></label>
+    <input type="text" [(ngModel)]="email" placeholder="Enter Username" name="email" required>
+
+    <label for="psw"><b>Password</b></label>
+    <input type="password" [(ngModel)]="password" placeholder="Enter Password" name="password" required>
+
+    <button type="submit">Login</button>
+  </div>
+
+  <div  style="background-color:#f1f1f1 ;padding: 10px;
+    margin: 5px">
+    <span class="psw">If you don't have account, please sign up <a routerLink="/signup">Sign Up?</a></span>
+
+     <p *ngIf="error" style="color:red">{{ error }}</p>
+  </div>
+</form>
+</div>

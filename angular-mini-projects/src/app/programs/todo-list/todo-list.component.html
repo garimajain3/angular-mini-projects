@@ -1,0 +1,45 @@
+<div class="page">
+  <div class="todo-card">
+    <h2 class="title">My To-Do</h2>
+
+    <input
+    class="search"
+      type="text"
+      placeholder="Search task"
+      (input)="searchText.set($any($event.target).value)"
+    />
+
+    <div class="input-row">
+      <input type="text" [(ngModel)]="taskTitle" placeholder="Add your task" />
+      <button (click)="addTask()">Add</button>
+    </div>
+
+    <div class="filters">
+      <button (click)="filter.set('all')">All</button>
+      <button (click)="filter.set('completed')">Completed</button>
+      <button (click)="filter.set('pending')">Pending</button>
+    </div>
+
+    <ul class="task-list">
+      @for(item of filteredTasks();track item.id){
+      <li class="task-item">
+        @if(editTextId()===item.id){
+        <input type="text" [value]="editText()" (input)="editText.set($any($event.target).value)" />
+
+        <button (click)="saveEdit(item.id)">Save</button>
+        <button (click)="cancelEdit()">Cancel</button>
+
+        } @else{
+        <input type="checkbox" [checked]="item.completed" (change)="toggleCompleted(item.id)" />
+        <span [class.completed]="item.completed">{{ item.title }}</span>
+        <!-- <span>{{item.completed}}</span> -->
+        <div class="actions">
+          <button (click)="startEdit(item)">Edit</button>
+          <button (click)="deleteTask(item.id)">Delete</button>
+        </div>
+        }
+      </li>
+      } 
+    </ul>
+  </div>
+</div>

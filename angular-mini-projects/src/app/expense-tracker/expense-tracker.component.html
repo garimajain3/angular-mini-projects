@@ -1,0 +1,105 @@
+<h2>Expense Tracker</h2>
+
+<div class="container">
+
+  <input
+    class="search"
+      type="text"
+      placeholder="Search task"
+      (input)="searchTitle.set($any($event.target).value)"
+    />
+
+  <!-- FORM -->
+  <div class="form-row">
+    <input type="text" placeholder="Title" [(ngModel)]="title" />
+    <input type="number" placeholder="Amount" [(ngModel)]="amount" />
+
+    <select (change)="type.set($any($event.target).value)">
+      <option value="expense">Expense</option>
+      <option value="income">Income</option>
+    </select>
+
+    <input type="text" placeholder="Category" [(ngModel)]="category" />
+
+    <button (click)="addExpense()">Add</button>
+  </div>
+
+
+  <div class="filters">
+  <button (click)="filter.set('all')">All</button>
+  <button (click)="filter.set('income')">Income</button>
+  <button (click)="filter.set('expense')">Expense</button>
+</div>
+
+  <!-- LIST -->
+  <ul class="task-list">
+    @for (item of filteredExpenses(); track item.id) {
+      
+      <li class="task-item">
+        @if(editTextId()===item.id){
+        <input type="text" [(ngModel)]="editTitle"/>
+        <input type="text" [(ngModel)]="editAmount" />
+        <select [(ngModel)]="editType">
+  <option value="expense">Expense</option>
+  <option value="income">Income</option>
+</select>
+
+
+        <button (click)="saveEdit(item.id)">Save</button>
+        <button (click)="cancelEdit()">Cancel</button>
+
+        } @else {
+        <span>{{ item.title }}</span>
+        <span>₹{{ item.amount }}</span>
+        <span>{{ item.type }}</span>
+        <span>{{ item.category }}</span>
+        <button class="delete" (click)="deleteExpense(item.id)">Delete</button>
+        <button class="edit" (click)="editExpense(item)">Edit</button>
+        }
+      </li>
+    
+    }
+  </ul>
+
+  <div class="summary">
+  <div class="card income">
+    <p>Income</p>
+    <h3>₹{{ totalIncome() }}</h3>
+  </div>
+
+  <div class="card expense">
+    <p>Expense</p>
+    <h3>₹{{ totalExpense() }}</h3>
+  </div>
+
+  <div class="card balance">
+    <p>Balance</p>
+    <h3>₹{{ balance() }}</h3>
+  </div>
+</div>
+
+<div class="export">
+  <button (click)="downloadExpenses()">Download</button>
+<input
+  type="file"
+  accept=".json"
+  (change)="uploadExpenses($event)"
+/>
+
+
+</div>
+
+
+</div>
+
+<div class="chart-container">
+  <canvas
+    baseChart
+    [data]="chartData()"
+    [type]="'pie'"
+    [options]="chartOptions">
+  </canvas>
+</div>
+
+
+

@@ -1,0 +1,49 @@
+<h1>Counter application</h1>
+
+<p>Counts => {{counts()}}</p>
+<div class="container">
+<button (click)="inc()">increment</button>
+<button (click)="reset()">Reset</button>
+<button (click)="dec()">decrement</button>
+</div>
+
+<footer>
+    <p>
+        Angular Signals are reactive primitives that track state and automatically update the UI when values change. They simplify state management, improve performance, and reduce boilerplate compared to Observables for UI-driven data.
+    </p>
+    <h3>Types</h3>
+    <table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>Signal Type</th>
+        <th>What it is</th>
+        <th>Can we update it?</th>
+        <th>Used for</th>
+        <th>Example</th>
+    </tr>
+
+    <tr>
+        <td>signal()</td>
+        <td>Writable reactive variable (set,update method)</td>
+        <td>Yes</td>
+        <td>Storing component state</td>
+        <td><code>count = signal(0)</code></td>
+    </tr>
+
+    <tr>
+        <td>computed()</td>
+        <td>Derived value from other signals</td>
+        <td>No</td>
+        <td>Calculated / dependent values</td>
+        <td><code>double = computed(() => count() * 2)</code></td>
+    </tr>
+
+    <tr>
+        <td>effect()</td>
+        <td>Runs code when signal changes</td>
+        <td>No</td>
+        <td>Side effects (API, log, storage)</td>
+        <td><code>effect(() => console.log(count()))</code></td>
+    </tr>
+</table>
+
+</footer>

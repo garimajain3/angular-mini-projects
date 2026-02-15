@@ -1,0 +1,818 @@
+<div class="page">
+  <h1>Angular Forms Playground</h1>
+
+  <div class="forms-container">
+    <!-- TEMPLATE DRIVEN FORM -->
+    <div class="form-card">
+      <h2>Template Driven Form</h2>
+
+      <form #templateForm="ngForm" (ngSubmit)="submitForm(templateForm)">
+        <label>Name</label>
+        <input type="text" required ngModel name="name" value="name" #name="ngModel" />
+        <p class="error" *ngIf="name.invalid && name.touched">Name is required</p>
+
+        <label>Email</label>
+        <input type="email" required name="email" value="email" ngModel #email="ngModel" />
+
+        <p class="error" *ngIf="email.errors?.['required'] && email.touched">Email is required</p>
+
+        <p class="error" *ngIf="email.errors?.['email'] && email.touched">Invalid email format</p>
+
+        <label>Password</label>
+        <input
+          type="password"
+          required
+          name="password"
+          value="password"
+          ngModel
+          #password="ngModel"
+          minlength="8"
+          pattern="^(?=.*[A-Z])(?=.*[0-9]).*$"
+        />
+
+        <div *ngIf="password.invalid && password.touched" class="error-container">
+          <p *ngIf="password.errors?.['required']">Password is required.</p>
+          <p *ngIf="password.errors?.['minlength']">Must be at least 8 characters.</p>
+          <p *ngIf="password.errors?.['pattern']">Needs 1 uppercase letter and 1 number.</p>
+        </div>
+
+        <label>Gender</label>
+        <div class="option">
+          <input type="radio" name="gender" value="male" ngModel />
+          <span>Male</span>
+        </div>
+        <div class="option">
+          <input type="radio" name="gender" value="female" ngModel />
+          <span>Female</span>
+        </div>
+
+        <div class="option">
+          <input type="checkbox" required name="terms" ngModel #terms="ngModel" />
+          <span>Accept Terms</span>
+        </div>
+        <p class="error" *ngIf="terms.invalid && terms.touched">You must accept terms</p>
+
+        <button [disabled]="templateForm.invalid">Submit</button>
+
+        <div class="debug">
+          <p><strong>Form Value:</strong></p>
+          <pre>{{ templateForm.value | json }}</pre>
+
+          <p>Status: {{ templateForm.status }}</p>
+        </div>
+      </form>
+      <div class="note-box">
+        <h4>📌 Template-Driven Form Notes</h4>
+
+        <p>✔ Logic is mostly in HTML</p>
+        <p>✔ Uses ngModel + ngForm</p>
+        <p>✔ Easy to use, less scalable</p>
+        <p>❌ Not good for complex forms</p>
+
+        <p><strong>Interview line:</strong></p>
+        <p>
+          Template-driven forms are suitable for simple forms where logic can stay in the template.
+        </p>
+
+        <hr />
+        <p>
+          Angular forms collect and validate user input. On submit, data is sent to backend APIs via
+          services, where it is processed and stored in a database.
+        </p>
+      </div>
+    </div>
+
+    <!-- REACTIVE FORM -->
+    <div class="form-card">
+      <h2>Reactive Form</h2>
+
+      <form [formGroup]="reactiveForm" (ngSubmit)="submit()">
+        <label>Name</label>
+        <input type="text" formControlName="name" />
+        <p
+          class="error"
+          *ngIf="reactiveForm.get('name')?.invalid && reactiveForm.get('name')?.touched"
+        >
+          Name is required
+        </p>
+
+        <label>Email</label>
+        <input type="email" formControlName="email" />
+        <p
+          class="error"
+          *ngIf="reactiveForm.get('email')?.errors?.['required'] && reactiveForm.get('email')?.touched"
+        >
+          email is required
+        </p>
+
+        <p
+          class="error"
+          *ngIf="reactiveForm.get('email')?.errors?.['email'] && reactiveForm.get('email')?.touched"
+        >
+          email is invalid
+        </p>
+
+        <label>Password</label>
+        <input type="password" formControlName="password" />
+
+        <p
+          class="error"
+          *ngIf="
+            reactiveForm.get('password')?.invalid &&
+            reactiveForm.get('password')?.touched &&
+            reactiveForm.get('password')?.hasError('pattern')
+          "
+        >
+          passwod is invalid
+        </p>
+
+        <label>Gender</label>
+        <div class="option">
+          <input type="radio" value="male" formControlName="gender" />
+          <span>Male</span>
+        </div>
+        <div class="option">
+          <input type="radio" value="female" formControlName="gender" />
+          <span>Female</span>
+        </div>
+
+        <p
+          class="error"
+          *ngIf="reactiveForm.get('gender')?.invalid && reactiveForm.get('gender')?.touched"
+        >
+          gender is required
+        </p>
+
+        <div class="option">
+          <input type="checkbox" formControlName="terms" />
+          <span>Accept Terms</span>
+        </div>
+
+        <p
+          class="error"
+          *ngIf="reactiveForm.get('terms')?.invalid && reactiveForm.get('terms')?.touched"
+        >
+          terms is required
+        </p>
+
+        <!-- ========== DYNAMIC SKILLS ========== -->
+        <h3>Skills</h3>
+
+        <div formArrayName="skills">
+          @for (skill of skills.controls; let i = $index; track i) {
+
+          <div>
+            <input type="text" [formControlName]="i" placeholder="Enter skill" />
+
+            <button type="button" (click)="removeSkill(i)">Remove</button>
+          </div>
+
+          }
+
+          <button type="button" (click)="addSkills()">+ Add Skill</button>
+        </div>
+
+        <button type="submit" [disabled]="reactiveForm.invalid">Submit</button>
+
+        <div class="debug">
+          <h4>Live Form Debug</h4>
+          <p><strong>Status:</strong> {{ reactiveForm.status }}</p>
+          <pre>{{ reactiveForm.value | json }}</pre>
+        </div>
+
+        <div class="debug">Status: INVALID</div>
+      </form>
+      <section class="notes">
+        <h2>Reactive Forms – Angular</h2>
+
+        <p>
+          Reactive Forms are <strong>model-driven</strong> forms where form structure and validation
+          logic are written in the <strong>TypeScript file</strong>.
+        </p>
+
+        <p>
+          The form is represented as a <strong>FormGroup</strong> and each input is a
+          <strong>FormControl</strong>.
+        </p>
+
+        <p>
+          Angular uses <strong>Observables</strong> internally to track value and status changes.
+        </p>
+
+        <h3>Types of Forms in Angular</h3>
+
+        <p>1️⃣ Template-Driven Form</p>
+        <p>✔ Logic in HTML</p>
+        <p>✔ Uses ngModel</p>
+        <p>❌ Not scalable</p>
+
+        <p>2️⃣ Reactive Form</p>
+        <p>✔ Logic in TypeScript</p>
+        <p>✔ Uses FormGroup, FormControl</p>
+        <p>✔ Best for complex forms</p>
+
+        <h3>Main Building Blocks</h3>
+
+        <p>• FormGroup → represents the entire form</p>
+        <p>• FormControl → represents a single input</p>
+        <p>• Validators → validation rules</p>
+
+        <h3>Why Reactive Forms?</h3>
+
+        <p>✔ Better control</p>
+        <p>✔ Easy validation</p>
+        <p>✔ Dynamic forms</p>
+        <p>✔ Testable</p>
+
+        <p>
+          <strong>Interview Line:</strong><br />
+          Reactive forms are preferred for large-scale applications because they provide predictable
+          and testable form state.
+        </p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<section class="notes">
+  <h2>Dynamic Form Controls (FormArray)</h2>
+
+  <p>Dynamic forms are used when the number of inputs is not fixed at design time.</p>
+
+  <p>
+    Angular provides <strong>FormArray</strong>
+    to handle dynamic controls.
+  </p>
+
+  <p>Each item inside FormArray is a FormControl or FormGroup.</p>
+
+  <p><strong>Interview Line:</strong></p>
+  <p>FormArray is used to manage an array of form controls dynamically.</p>
+  <p>
+    “FormArray renders inputs based on its controls. If the array is empty, no inputs exist, so the
+    loop doesn’t execute. Therefore, the ‘Add’ button must be outside the loop to allow the first
+    control to be created.”
+  </p>
+</section>
+
+<hr />
+
+<h1>Reactive Forms – Complete Notes</h1>
+
+<p>
+  Reactive Forms are model-driven forms in Angular. The form structure and validation logic live in
+  the TypeScript file, and the HTML only reflects the form state.
+</p>
+
+<hr />
+
+<h2>Template Form vs Reactive Form</h2>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Template-driven</th>
+    <th>Reactive</th>
+  </tr>
+  <tr>
+    <td>Logic in HTML</td>
+    <td>Logic in TypeScript</td>
+  </tr>
+  <tr>
+    <td>Uses ngModel</td>
+    <td>Uses FormControl / FormGroup</td>
+  </tr>
+  <tr>
+    <td>Good for small forms</td>
+    <td>Best for large & complex forms</td>
+  </tr>
+  <tr>
+    <td>Less control</td>
+    <td>Full control & testable</td>
+  </tr>
+</table>
+
+<hr />
+
+<h2>Core Building Blocks</h2>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Concept</th>
+    <th>What it does</th>
+    <th>Example</th>
+  </tr>
+
+  <tr>
+    <td>FormControl</td>
+    <td>Represents one input field</td>
+    <td>Name, Email, Password</td>
+  </tr>
+
+  <tr>
+    <td>FormGroup</td>
+    <td>Group of FormControls</td>
+    <td>Register Form</td>
+  </tr>
+
+  <tr>
+    <td>FormArray</td>
+    <td>Dynamic list of controls</td>
+    <td>Skills, Hobbies</td>
+  </tr>
+</table>
+
+<hr />
+
+<h2>FormControl</h2>
+
+<p>FormControl manages the value, validation, and status of a single input.</p>
+
+<p><b>Example:</b></p>
+<pre>
+new FormControl('', Validators.required)
+</pre>
+
+<hr />
+
+<h2>FormGroup</h2>
+
+<p>
+  FormGroup is a collection of FormControls. The entire form status (VALID / INVALID) is derived
+  from it.
+</p>
+
+<p><b>Example:</b></p>
+<pre>
+this.form = new FormGroup({{ '{' }}
+  name: new FormControl(''),
+  email: new FormControl('')
+{{ '}' }});
+</pre>
+
+<hr />
+
+<h2>FormArray</h2>
+
+<p>FormArray is used for dynamic inputs (add/remove fields).</p>
+
+<p><b>Example:</b></p>
+<pre>
+skills: new FormArray([])
+</pre>
+
+<p>Use cases: Skills, phone numbers, addresses</p>
+
+<hr />
+
+<h2>Validation Types</h2>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Type</th>
+    <th>Runs when</th>
+    <th>Example</th>
+  </tr>
+
+  <tr>
+    <td>Sync Validator</td>
+    <td>Immediately</td>
+    <td>required, email</td>
+  </tr>
+
+  <tr>
+    <td>Async Validator</td>
+    <td>After async call</td>
+    <td>Username availability</td>
+  </tr>
+</table>
+
+<hr />
+
+<h2>Built-in Validators</h2>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Validator</th>
+    <th>Purpose</th>
+  </tr>
+
+  <tr>
+    <td>required</td>
+    <td>Field must not be empty</td>
+  </tr>
+  <tr>
+    <td>email</td>
+    <td>Valid email format</td>
+  </tr>
+  <tr>
+    <td>minLength</td>
+    <td>Minimum characters</td>
+  </tr>
+  <tr>
+    <td>maxLength</td>
+    <td>Maximum characters</td>
+  </tr>
+  <tr>
+    <td>pattern</td>
+    <td>Regex based validation</td>
+  </tr>
+</table>
+
+<hr />
+
+<h2>Custom Validators</h2>
+
+<p>
+  Custom validators are used when business rules are specific and not covered by built-in
+  validators.
+</p>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Validator Type</th>
+    <th>Used for</th>
+    <th>Example</th>
+  </tr>
+
+  <tr>
+    <td>Control-level</td>
+    <td>Single field</td>
+    <td>No spaces in username</td>
+  </tr>
+
+  <tr>
+    <td>Form-level</td>
+    <td>Multiple fields</td>
+    <td>Password match</td>
+  </tr>
+
+  <tr>
+    <td>FormArray-level</td>
+    <td>List validation</td>
+    <td>At least 1 skill</td>
+  </tr>
+</table>
+
+<hr />
+
+<h2>Async Validators</h2>
+
+<p>Async validators are used when validation depends on server/API response.</p>
+
+<p><b>Example Use Case:</b></p>
+<ul>
+  <li>Check if email already exists</li>
+  <li>Username availability</li>
+</ul>
+
+<p>Async validators return an Observable or Promise.</p>
+
+<hr />
+
+<h2>RxJS in Reactive Forms</h2>
+
+<p>Reactive Forms internally use RxJS. valueChanges is an Observable.</p>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Operator</th>
+    <th>Why used</th>
+  </tr>
+
+  <tr>
+    <td>debounceTime</td>
+    <td>Wait before reacting to input</td>
+  </tr>
+
+  <tr>
+    <td>distinctUntilChanged</td>
+    <td>Ignore same values</td>
+  </tr>
+
+  <tr>
+    <td>switchMap</td>
+    <td>Cancel previous API calls</td>
+  </tr>
+
+  <tr>
+    <td>mergeMap</td>
+    <td>Run all API calls</td>
+  </tr>
+
+  <tr>
+    <td>tap</td>
+    <td>Side effects (logging, UI status)</td>
+  </tr>
+
+  <tr>
+    <td>takeUntil</td>
+    <td>Auto unsubscribe</td>
+  </tr>
+</table>
+
+<hr />
+
+<h2>Form Status</h2>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Status</th>
+    <th>Meaning</th>
+  </tr>
+
+  <tr>
+    <td>VALID</td>
+    <td>All controls valid</td>
+  </tr>
+  <tr>
+    <td>INVALID</td>
+    <td>At least one error</td>
+  </tr>
+  <tr>
+    <td>PENDING</td>
+    <td>Async validation running</td>
+  </tr>
+  <tr>
+    <td>DISABLED</td>
+    <td>Control disabled</td>
+  </tr>
+</table>
+
+<hr />
+
+<h2>Interview One-liners</h2>
+
+<p>Reactive Forms are scalable, testable, and give full control over validation and form state.</p>
+
+<p>FormControl handles single input, FormGroup manages a form, FormArray manages dynamic fields.</p>
+
+<p>Async validators are used when validation depends on backend responses.</p>
+
+<!-- ================= CUSTOM VALIDATORS NOTES ================= -->
+
+<h1>Custom Validators – Angular Reactive Forms</h1>
+
+<p>
+  Custom Validators are used when Angular’s built-in validators (required, email, minLength, etc.)
+  are not enough to match business rules.
+</p>
+
+<hr />
+
+<h2>Why Custom Validators?</h2>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Scenario</th>
+    <th>Why built-in is not enough</th>
+  </tr>
+
+  <tr>
+    <td>No spaces allowed in username</td>
+    <td>No default validator for this rule</td>
+  </tr>
+
+  <tr>
+    <td>Password & Confirm Password match</td>
+    <td>Needs comparison between fields</td>
+  </tr>
+
+  <tr>
+    <td>At least 1 skill required</td>
+    <td>FormArray-level validation</td>
+  </tr>
+
+  <tr>
+    <td>Username already exists</td>
+    <td>Needs backend/API call</td>
+  </tr>
+</table>
+
+<hr />
+
+<h2>Types of Custom Validators</h2>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Type</th>
+    <th>Applied on</th>
+    <th>Used for</th>
+  </tr>
+
+  <tr>
+    <td>Control-level</td>
+    <td>FormControl</td>
+    <td>Single field validation</td>
+  </tr>
+
+  <tr>
+    <td>Form-level</td>
+    <td>FormGroup</td>
+    <td>Compare multiple fields</td>
+  </tr>
+
+  <tr>
+    <td>FormArray-level</td>
+    <td>FormArray</td>
+    <td>Validate dynamic lists</td>
+  </tr>
+
+  <tr>
+    <td>Async Validator</td>
+    <td>FormControl</td>
+    <td>Server-side validation</td>
+  </tr>
+</table>
+
+<hr />
+
+<h2>1️⃣ Control-Level Custom Validator</h2>
+
+<p>Used when validation logic depends on only ONE field.</p>
+
+<p><b>Example:</b> Username should not contain spaces</p>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Input</th>
+    <th>Valid?</th>
+  </tr>
+
+  <tr>
+    <td>garima</td>
+    <td>✅</td>
+  </tr>
+  <tr>
+    <td>garima jain</td>
+    <td>❌</td>
+  </tr>
+</table>
+
+<p><b>Validator Logic:</b></p>
+<pre>
+(control) => {{ '{' }}
+  return control.value?.includes(' ')
+    ? {{ '{' }} noSpace: true {{ '}' }}
+    : null;
+{{ '}' }}
+</pre>
+
+<hr />
+
+<h2>2️⃣ Form-Level Custom Validator</h2>
+
+<p>Used when validation depends on MORE THAN ONE field.</p>
+
+<p><b>Example:</b> Password and Confirm Password must match</p>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Password</th>
+    <th>Confirm Password</th>
+    <th>Valid?</th>
+  </tr>
+
+  <tr>
+    <td>abc123</td>
+    <td>abc123</td>
+    <td>✅</td>
+  </tr>
+  <tr>
+    <td>abc123</td>
+    <td>abc124</td>
+    <td>❌</td>
+  </tr>
+</table>
+
+<p><b>Validator Logic:</b></p>
+<pre>
+(group) => {{ '{' }}
+  const pass = group.get('password')?.value;
+  const confirm = group.get('confirmPassword')?.value;
+
+  return pass === confirm ? null : {{ '{' }} passwordMismatch: true {{ '}' }};
+{{ '}' }}
+</pre>
+
+<hr />
+
+<h2>3️⃣ FormArray-Level Custom Validator</h2>
+
+<p>Used when validating dynamic lists like skills or phone numbers.</p>
+
+<p><b>Example:</b> At least ONE skill required</p>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Skills Count</th>
+    <th>Valid?</th>
+  </tr>
+
+  <tr>
+    <td>0</td>
+    <td>❌</td>
+  </tr>
+  <tr>
+    <td>1+</td>
+    <td>✅</td>
+  </tr>
+</table>
+
+<p><b>Validator Logic:</b></p>
+<pre>
+(array) => {{ '{' }}
+  return array.length > 0 ? null : {{ '{' }} minSkills: true {{ '}' }};
+{{ '}' }}
+</pre>
+
+<hr />
+
+<h2>4️⃣ Async Custom Validator</h2>
+
+<p>Used when validation depends on API response. Runs AFTER sync validators pass.</p>
+
+<p><b>Example:</b> Username already exists</p>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Username</th>
+    <th>Server Response</th>
+    <th>Valid?</th>
+  </tr>
+
+  <tr>
+    <td>garima</td>
+    <td>Available</td>
+    <td>✅</td>
+  </tr>
+  <tr>
+    <td>admin</td>
+    <td>Exists</td>
+    <td>❌</td>
+  </tr>
+</table>
+
+<p><b>Async Validator Concept:</b></p>
+<pre>
+(control) => {{ '{' }}
+  return apiCall(control.value).pipe(
+    map(exists => exists ? {{ '{' }} userExists: true {{ '}' }} : null)
+  );
+{{ '}' }}
+</pre>
+
+<hr />
+
+<h2>Sync vs Async Validator</h2>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Sync</th>
+    <th>Async</th>
+  </tr>
+
+  <tr>
+    <td>Runs immediately</td>
+    <td>Runs after delay / API</td>
+  </tr>
+
+  <tr>
+    <td>Returns null or error object</td>
+    <td>Returns Observable / Promise</td>
+  </tr>
+
+  <tr>
+    <td>required, pattern</td>
+    <td>username check</td>
+  </tr>
+</table>
+
+<hr />
+
+<h2>How Error Object Works</h2>
+
+<p>Validators return:</p>
+
+<ul>
+  <li><b>null</b> → VALID</li>
+  <li>
+    <b>{{ '{' }} errorName: true {{ '}' }}</b> → INVALID
+  </li>
+</ul>
+
+<p>This errorName is used in HTML to show messages.</p>
+
+<hr />
+
+<h2>Interview Ready Answers</h2>
+
+<p>
+  Custom validators are used when business logic cannot be handled by Angular’s built-in validators.
+</p>
+
+<p>
+  Control-level validators validate one field, Form-level validators compare multiple fields,
+  FormArray validators validate dynamic inputs.
+</p>
+
+<p>Async validators are used when validation depends on backend APIs.</p>

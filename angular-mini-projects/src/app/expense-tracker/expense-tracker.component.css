@@ -1,0 +1,156 @@
+h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.form-row input,
+.form-row select {
+  flex: 1;
+  min-width: 150px;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+  outline: none;
+  border-color: #4CAF50;
+}
+
+.form-row button {
+  padding: 10px 25px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-row button:hover {
+  background-color: #45a049;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background-color: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.task-item span {
+  flex: 1;
+  font-size: 14px;
+  color: #555;
+}
+
+.task-item span:first-child {
+  font-weight: 600;
+  color: #333;
+}
+
+.task-item button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.task-item .delete {
+  background-color: #f44336;
+  color: white;
+}
+
+.task-item .delete:hover {
+  background-color: #da190b;
+}
+
+.task-item .edit {
+  background-color: #2196F3;
+  color: white;
+}
+
+.task-item .edit:hover {
+  background-color: #0b7dda;
+}
+
+.summary {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.card {
+  flex: 1;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  background: #f9f9f9;
+}
+
+.income { border-left: 5px solid #2ecc71; }
+.expense { border-left: 5px solid #e74c3c; }
+.balance { border-left: 5px solid #3498db; }
+
+.card p {
+  margin: 0;
+  color: #777;
+}
+
+.card h3 {
+  margin-top: 5px;
+  font-size: 1.4rem;
+}
+
+.filters{
+  padding: 10px;
+    display: flex;
+    gap: 9px;
+}
+
+.chart-container {
+  max-width: 400px;
+  margin: 30px auto;
+}
+.export{
+  display: flex;
+    justify-content: end;
+    gap: 10px;
+    height: 21px;
+}
+
+.completed {
+  text-decoration: line-through;
+  color: gray;
+}
